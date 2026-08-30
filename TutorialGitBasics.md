@@ -75,3 +75,9 @@ git reset --hard [hash commit]
 # if want overwrite
 git push [remote name] [branch name] --force
 ```
+### Stash
+```bash
+git stash save change1
+git stash list
+git stash apply --index 0
+```
