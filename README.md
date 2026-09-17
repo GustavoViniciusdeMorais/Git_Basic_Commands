@@ -1,4 +1,4 @@
-****## Git commands
+## Git commands
 - [Git Branching Flow Image](./images/gitBranches.png)
 - [Beginners Tutorial](./TutorialGitBasics.md)
 ```bash
