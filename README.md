@@ -1,4 +1,4 @@
-## Git commands
+****## Git commands
 - [Git Branching Flow Image](./images/gitBranches.png)
 - [Beginners Tutorial](./TutorialGitBasics.md)
 ```bash
@@ -85,4 +85,9 @@ git log --oneline --since="$(date '+%Y-%m-%d') 00:00:00" --until="$(date '+%Y-%m
 ### Overwrite file with old version by hash commit
 ```bash
 git show <commit-hash>:path/to/file > path/to/file
+```
+### Git log
+```bash
+git log --graph --abbrev-commit --decorate  --first-parent [branch name] | head -10
+git log --oneline [branch name] | head -2
 ```
