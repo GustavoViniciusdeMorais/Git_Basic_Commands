@@ -1,5 +1,5 @@
 # Tutorial Git Basics
-
+- [ssh git](./GitSshServer.md)
 ### Create the repo and initialize it
 ```bash
 # update OS and install git
