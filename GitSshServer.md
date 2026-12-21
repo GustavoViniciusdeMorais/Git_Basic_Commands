@@ -6,7 +6,8 @@ echo "ssh-ed25519 [ssh hash here] ghost@kali.com" >> /home/[user]/.ssh/authorize
 service ssh restart
 service ssh status
 # Verify commit at server
-cd home/[user]/server/crud.git && git show -q
+chown -R gustavo:gustavo home/[user]/server/crud.git
+cd home/[user]/server/crud.git && git show master -q
 ```
 ### At Client
 ```bash
@@ -25,5 +26,24 @@ cat /root/.ssh/id_hack.pub
 ssh ghost@192.168.0.40 -p 13013
 
 git clone ssh://gustavo@192.168.0.40:13013/home/[user]/server/crud.git
-cd /crud/ && git remote -v && git show -q
+cd /crud/ && git remote -v && git show master -q
+```
+#### Slim Debian
+```bash
+docker pull debian:bookworm-slim
+docker run -it -d --name deb --network=host debian:bookworm-slim
+docker exec -it -u 0 deb bash
+```
+```bash
+apt update && apt install -y \
+  iproute2 \
+  iputils-ping \
+  curl \
+  wget \
+  git \
+  openssh-client \
+  netcat-openbsd \
+  net-tools \
+  nmap \
+  tcpdump
 ```
