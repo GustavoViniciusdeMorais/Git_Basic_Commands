@@ -47,3 +47,7 @@ apt update && apt install -y \
   nmap \
   tcpdump
 ```
+##### Client commands
+```bash
+nc -v 172.18.100.175 22 -w 1
+```
