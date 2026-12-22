@@ -1,13 +1,17 @@
 # Git SSH Server
-- [main ssh](https://github.com/GustavoViniciusdeMorais/LinuxAdmin/blob/main/ubuntu/ssh.md)
 ### At server
 ```bash
+# server folder
+mkdir crud.git && cd crud.git && git init --bare
+chown -R gustavo:gustavo home/[user]/server/crud.git
+# send created key to server, must have a previous user in the server
+ssh-copy-id -i /root/.ssh/id_hack.pub -p 1313 user@[hostname or ip]
+# or manually add the pub key
 touch /home/[user]/.ssh/authorized_keys
 echo "ssh-ed25519 [ssh hash here] ghost@kali.com" >> /home/[user]/.ssh/authorized_keys
 service ssh restart
 service ssh status
 # Verify commit at server
-chown -R gustavo:gustavo home/[user]/server/crud.git
 cd home/[user]/server/crud.git && git show master -q
 ```
 ### At Client
@@ -24,9 +28,17 @@ ssh-add -l # list the loaded key by the agent
 cat /root/.ssh/id_hack.pub
 
 # test ssh
-ssh ghost@192.168.0.40 -p 13013
+ssh ghost@192.168.0.40 -p 13013 'netstat -ntlp'
 
 git clone ssh://gustavo@192.168.0.40:13013/home/[user]/server/crud.git
+cd crud
+
+# config your user for commits records
+git config --global user.name "ghost"
+git config --global user.email "ghost@info.com"
+git config --list | grep user
+
+touch README.md && echo "# test" > README.md && git add . && git commit -m "- test" && git push origin master
 cd /crud/ && git remote -v && git show master -q
 ```
 #### Slim Debian
