@@ -1,4 +1,5 @@
 # Git SSH Server
+- [main ssh](https://github.com/GustavoViniciusdeMorais/LinuxAdmin/blob/main/ubuntu/ssh.md)
 ### At server
 ```bash
 touch /home/[user]/.ssh/authorized_keys
